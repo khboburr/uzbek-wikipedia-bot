@@ -69,11 +69,11 @@ def start(update,context):
     i_l.pop(0)
     i_l = list(set(i_l))
 
-    f2 = open('id.txt', 'a')
+    f2 = open('id2.txt', 'a')
     f2.write(';'+str(update.message.from_user.id))
     f2.close()
 
-    f2 = open('id.txt','r')
+    f2 = open('id2.txt','r')
     b = f2.read()
 
     i2_l=b.split(';')
@@ -98,11 +98,8 @@ def set_language(update,context):
     elif lan == 'ru':
         query.message.reply_text(text3)
     elif query.data=='ha1':
-
         for i in i2_l:
-
             try:
-
                 update.effective_user.id = i
                 context.bot.send_photo(update.effective_user.id, photo=open('.jpg', 'rb'), caption=cr)
 
@@ -126,9 +123,7 @@ def set_language(update,context):
     elif query.data=='ha3':
 
         for i in i2_l:
-
             try:
-
                 update.effective_user.id = i
                 context.bot.send_audio(update.effective_user.id, audio=open('.mp3', 'rb'), caption=ca)
 
@@ -136,11 +131,8 @@ def set_language(update,context):
                 update.effective_user.id=0
                 context.bot.send_message(update.effective_user.id, text='ERROR')
     elif query.data=='ha4':
-        print(r_text)
         for i in i2_l:
-
             try:
-
                 update.effective_user.id = i
                 context.bot.send_message(update.effective_user.id, text=r_text)
 
