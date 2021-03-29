@@ -89,7 +89,7 @@ def search(update,context):
     elif msg =='Show users' and update.message.from_user.id == 0:
         try:
             update.message.reply_text(list(set(i_l)),reply_markup=buttons2)
-        execept:
+        except:
             msg2 = list(set(i_l))
             a = len(msg2)//2
             update.message.reply_text(msg2[:a],reply_markup=buttons2)
