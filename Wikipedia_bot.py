@@ -243,6 +243,6 @@ updater.dispatcher.add_handler(MessageHandler(Filters.photo, receive_photo))
 updater.dispatcher.add_handler(MessageHandler(Filters.audio, receive_audio))
 updater.dispatcher.add_handler(MessageHandler(Filters.video, receive_video))
 
-
+updater.dispatcher.add_handler(CallbackQueryHandler(set_language))
 updater.start_polling()
 updater.idle()
