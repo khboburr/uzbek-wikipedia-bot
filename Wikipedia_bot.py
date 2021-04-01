@@ -74,7 +74,7 @@ def search(update,context):
     global msg
     msg = update.message.text
        
-    elif msg=='Statistics' and update.message.from_user.id==0:
+    if msg=='Statistics' and update.message.from_user.id==0:
         conn = sqlite3.connect('users.db')
         cur = conn.cursor()
         num = cur.execute("SELECT COUNT(*) FROM users")
