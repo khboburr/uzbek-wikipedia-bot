@@ -108,12 +108,25 @@ def search(update,context):
             wikipedia.set_lang('uz')
             maqola = wikipedia.page(str(msg))
             a = maqola.summary
-            if len(a) >= 1000:
-                len2 = len(a)//2
-                b = a[:len2]
-                b2 = a[len2:]
+            if len(a) >= 4096:
+                b = len(a)//4096
+                b2 = ''
+                n = 1
+                m = 4096
+                for i in b:
+                    if n == 1:
+                        b2 += a[:4096] + ' '
+                    else:
+                        n2 = 4096*n
+                        b2 += a[m:n2]
+                        m += 4096
+                    n += 1
+                    update.message.reply_text(b2)
+                
+            else:
+                b = a
+                b2 = ''
                 update.message.reply_text(b)
-                update.message.reply_text(b2)
             else:
                 b = a
                 b2 = ''
