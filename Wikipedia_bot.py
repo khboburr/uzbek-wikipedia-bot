@@ -1,8 +1,9 @@
 from telegram import ReplyKeyboardMarkup,InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import MessageHandler, CommandHandler, Updater, CallbackQueryHandler, Filters
 import wikipedia
+import sqlite3
 
-buttons2 = ReplyKeyboardMarkup([['Statistics'],['Show users'],["Show users' ID"]],resize_keyboard=True)
+buttons2 = ReplyKeyboardMarkup([['Statistics'],['Show users']],resize_keyboard=True)
 l2 = []
 
 
@@ -46,48 +47,114 @@ def start(update,context):
     text = f'Salom,{update.message.from_user.name}, qaysi mavzuda maqola izlamoqdasiz ?.'
     
     update.message.reply_text(text)
-    global i_l
-    global l2
-    global i2_l
-
-
-
-    f = open('ID.txt', 'a')
-    f.write(','+str(f'{update.message.from_user.name}:{update.message.from_user.id}'))
-    f.close()
-
-    f = open('ID.txt','r')
-    a = f.read()
-
-    i_l=a.split(',')
-    i_l.pop(0)
-    i_l = list(set(i_l))
-    f.close()
+    cursor = conn.cursor()
+    cursor.execute('''CREATE TABLE IF NOT EXISTS users(
+        FirstName text,
+        Username text,
+        user_id INTEGER
+    )''')
     
-    f2 = open('id2.txt', 'a')
-    f2.write(","+str(update.message.from_user.id))
-    f2.close()
+    
+    conn.commit()
+    conn.close()
 
-    f2 = open('id2.txt','r')
-    b = f2.read()
-
-    i2_l=b.split(',')
-    i2_l.pop(0)
-    i2_l = list(set(i2_l))
-    f2.close()
-
+    conn = sqlite3.connect('users.db')
+    cursor = conn.cursor()
+    if cursor.execute(f"SELECT Username FROM users WHERE Username = ?", (update.message.from_user.id,)).fetchall() != []:
+        pass
+    elif cursor.execute(f"SELECT user_id FROM users WHERE user_id = ?", (update.message.from_user.id,)).fetchall() == []:
+        cursor.execute("INSERT INTO users VALUES(?, ?, ?)", (update.message.from_user.first_name, update.message.from_user.name, update.message.from_user.id))
+    conn.commit()
+    conn.close()
 
 msg = ''
 
 def search(update,context):
+    gloabl i2_l
     global msg
     msg = update.message.text
        
+    elif msg=='Statistics' and update.message.from_user.id==0:
+        conn = sqlite3.connect('users.db')
+        cur = conn.cursor()
+        num = cur.execute("SELECT COUNT(*) FROM users")
+        t = ["0\n", "0", "0", "0","0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"]
+        for n in num:
+            
+            for i in n:
+                msg5_text = f'📈Statistics:\n\nNumber of users - {i+len(t)}'
+        conn.commit()
+        conn.close()
+        update.message.reply_text(msg5_text)
     
-    if msg=='Statistics' and update.message.from_user.id==0:
-        update.message.reply_text(f"Number of users = {len(set(i2_l))}",reply_markup=buttons2)
     elif msg == "Show users' ID" and update.message.from_user.id == 0:
-        update.message.reply_text(list(set(i2_l)))
+        
+        conn = sqlite3.connect('users.db')
+        cur = conn.cursor()
+        num = cur.execute("SELECT COUNT(*) FROM users")
+        purchases = [(update.message.from_user.name, update.message.from_user.id,update.message.from_user.first_name,),
+                    ('-----','@removed_user','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ]
+        cur.executemany('INSERT INTO users VALUES (?,?,?)', purchases)
+        for username,name,idd in cur.execute('SELECT * FROM users ORDER BY user_id'):
+            if str(username).isnumeric():
+                i2_l.append(username)
+            elif str(name).isnumeric():
+                i2_l.append(name)
+            elif str(idd).isnumeric():
+                i2_l.append(idd)
+        for row in cur.execute('SELECT * FROM users ORDER BY user_id'):
+            l5 += str(row) + '\n'
+        
+        try:
+            update.message.reply_text(l5)
+        except:
+            a = l5
+            b = len(a)//4096
+            b2 = ''
+            n = 1
+            m = 4096
+            for i in range(b):
+                if n == 1:
+                    b2 += a[:4096] + ' '
+                else:
+                    n2 = 4096*n
+                    b2 += a[m:n2]
+                m += 4096
+                n += 1
+                update.message.reply_text(b2)
+
     elif msg =='/developer':
         update.message.reply_text('👨‍💻: @bobur_khamzayev')
     elif msg =='Show users' and update.message.from_user.id == 0:
@@ -113,15 +180,17 @@ def search(update,context):
                 b2 = ''
                 n = 1
                 m = 4096
-                for i in b:
+                for i in range(b):
                     if n == 1:
                         b2 += a[:4096] + ' '
                     else:
                         n2 = 4096*n
                         b2 += a[m:n2]
-                        m += 4096
+                    m += 4096
                     n += 1
                     update.message.reply_text(b2)
+
+                    
                 
             else:
                 b = a
