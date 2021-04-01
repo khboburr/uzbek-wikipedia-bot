@@ -5,8 +5,6 @@ import sqlite3
 
 buttons2 = ReplyKeyboardMarkup([['Statistics'],['Show users']],resize_keyboard=True)
 l2 = []
-
-
 l = []
 i2_l = []
 i_l = []
