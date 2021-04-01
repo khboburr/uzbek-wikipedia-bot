@@ -70,7 +70,7 @@ def start(update,context):
 msg = ''
 
 def search(update,context):
-    gloabl i2_l
+    global i2_l
     global msg
     msg = update.message.text
        
