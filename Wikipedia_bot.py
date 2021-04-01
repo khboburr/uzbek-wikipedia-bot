@@ -47,6 +47,8 @@ def start(update,context):
     text = f'Salom,{update.message.from_user.name}, qaysi mavzuda maqola izlamoqdasiz ?.'
     
     update.message.reply_text(text)
+
+    conn = sqlite3.connect('users.db')
     cursor = conn.cursor()
     cursor.execute('''CREATE TABLE IF NOT EXISTS users(
         FirstName text,
@@ -60,7 +62,7 @@ def start(update,context):
 
     conn = sqlite3.connect('users.db')
     cursor = conn.cursor()
-    if cursor.execute(f"SELECT Username FROM users WHERE Username = ?", (update.message.from_user.id,)).fetchall() != []:
+    if cursor.execute(f"SELECT user_id FROM users WHERE user_id = ?", (update.message.from_user.id,)).fetchall() != []:
         pass
     elif cursor.execute(f"SELECT user_id FROM users WHERE user_id = ?", (update.message.from_user.id,)).fetchall() == []:
         cursor.execute("INSERT INTO users VALUES(?, ?, ?)", (update.message.from_user.first_name, update.message.from_user.name, update.message.from_user.id))
@@ -70,6 +72,7 @@ def start(update,context):
 msg = ''
 
 def search(update,context):
+    l5 =''
     global i2_l
     global msg
     msg = update.message.text
@@ -157,7 +160,14 @@ def search(update,context):
 
     elif msg =='/developer':
         update.message.reply_text('👨‍💻: @bobur_khamzayev')
-    
+    elif msg =='Show users' and update.message.from_user.id == 0:
+        try:
+            update.message.reply_text(list(set(i_l)),reply_markup=buttons2)
+        except:
+            msg2 = list(set(i_l))
+            a = len(msg2)//2
+            update.message.reply_text(msg2[:a],reply_markup=buttons2)
+            update.message.reply_text(msg2[a:],reply_markup=buttons2)
     elif  msg[:3]=='rbt' and update.message.from_user.id==0:
         global r_text
         r_text = msg[4:]
