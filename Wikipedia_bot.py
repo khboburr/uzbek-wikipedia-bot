@@ -127,10 +127,7 @@ def search(update,context):
                 b = a
                 b2 = ''
                 update.message.reply_text(b)
-            else:
-                b = a
-                b2 = ''
-                update.message.reply_text(b)
+            
         except:
             text2 =  'Kechirasiz, men ushbu mavzu bo\'yicha biron bir maqola topa olmayapman'
             update.message.reply_text(text2)
