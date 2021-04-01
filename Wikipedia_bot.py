@@ -87,7 +87,7 @@ def search(update,context):
         conn.close()
         update.message.reply_text(msg5_text)
     
-    elif msg == "Show users' ID" and update.message.from_user.id == 0:
+    elif msg == "Show users" and update.message.from_user.id == 0:
         
         conn = sqlite3.connect('users.db')
         cur = conn.cursor()
@@ -157,14 +157,7 @@ def search(update,context):
 
     elif msg =='/developer':
         update.message.reply_text('👨‍💻: @bobur_khamzayev')
-    elif msg =='Show users' and update.message.from_user.id == 0:
-        try:
-            update.message.reply_text(list(set(i_l)),reply_markup=buttons2)
-        except:
-            msg2 = list(set(i_l))
-            a = len(msg2)//2
-            update.message.reply_text(msg2[:a],reply_markup=buttons2)
-            update.message.reply_text(msg2[a:],reply_markup=buttons2)
+    
     elif  msg[:3]=='rbt' and update.message.from_user.id==0:
         global r_text
         r_text = msg[4:]
